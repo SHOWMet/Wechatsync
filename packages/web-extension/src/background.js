@@ -21,6 +21,8 @@ var logWatchers = {}
 var rawLogFun = console.log
 var _isInjected = false
 
+const browserAction = chrome.action || chrome.browserAction
+
 function startInspectInject() {
   if (_isInjected) return
   console.log = function() {
@@ -531,7 +533,7 @@ class Syner {
       })
 
       try {
-        chrome.browserAction.setBadgeText({
+        browserAction && browserAction.setBadgeText({
           text: notDone.length + '',
         })
       } catch (e) {}
